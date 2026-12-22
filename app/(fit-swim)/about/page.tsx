@@ -1,3 +1,4 @@
+import BreadcrumbJsonLd from "@/components/breadcrumb-json-ld";
 import RichText from "@/components/RichText";
 import { Button } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/seo";
@@ -31,6 +32,7 @@ export default async function AboutPage() {
   const cta = about.docs[0].cta;
   return (
     <div className="flex min-h-screen flex-col">
+      <BreadcrumbJsonLd name={hero.heading} path="/about" />
       {/* Hero Section */}
       <section className="bg-sky-50 py-20">
         <div className="container mx-auto px-4 md:px-6">

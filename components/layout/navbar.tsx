@@ -1,14 +1,21 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { useMobile } from "@/hooks/use-mobile";
 import { NavbarProps } from "@/types/Navbar";
 import { PayloadWrapper } from "@/types/PayloadWrapper";
-import { Menu, Waves, X } from "lucide-react";
+import { TopicLink } from "@/types/TopicPage";
+import { ChevronDown, Menu, Waves, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
-export default function Navbar({navbar}: {navbar: PayloadWrapper<NavbarProps>}) {
+export default function Navbar({navbar, topics}: {navbar: PayloadWrapper<NavbarProps>; topics: TopicLink[]}) {
   const data = navbar.docs[0];
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const isMobile = useMobile();
@@ -67,6 +74,21 @@ export default function Navbar({navbar}: {navbar: PayloadWrapper<NavbarProps>}) 
 
             {isMenuOpen && (
               <div className="absolute inset-x-0 top-16 flex flex-col gap-4 border-b bg-background p-4">
+                {topics.length > 0 && (
+                  <div className="flex flex-col gap-3">
+                    <span className="text-sm font-medium text-muted-foreground">Angebote</span>
+                    {topics.map((topic) => (
+                      <Link
+                        key={topic.href}
+                        href={topic.href}
+                        className="pl-4 text-sm font-medium"
+                        onClick={toggleMenu}
+                      >
+                        {topic.title}
+                      </Link>
+                    ))}
+                  </div>
+                )}
                 {data.menuItems.map((item) => renderMenuItem(item, toggleMenu))}
               </div>
             )}
@@ -74,6 +96,21 @@ export default function Navbar({navbar}: {navbar: PayloadWrapper<NavbarProps>}) 
         ) : (
           <div className="flex items-center gap-6">
             <nav className="flex gap-6">
+              {topics.length > 0 && (
+                <DropdownMenu>
+                  <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium">
+                    Angebote
+                    <ChevronDown className="size-4" />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="start">
+                    {topics.map((topic) => (
+                      <DropdownMenuItem key={topic.href} asChild>
+                        <Link href={topic.href}>{topic.title}</Link>
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
               {data.menuItems.map((item) => 
                 !item.isButton && renderMenuItem(item)
               )}
