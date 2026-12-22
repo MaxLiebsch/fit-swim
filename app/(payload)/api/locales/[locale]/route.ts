@@ -6,7 +6,7 @@ const { R2_ACCESS_KEY_ID, R2_ENDPOINT, R2_SECRET_ACCESS_KEY, R2_BUCKET } =
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { locale: string } }
+  { params }: { params: Promise<{ locale: string }> }
 ) {
   const { locale } = await params;
 
