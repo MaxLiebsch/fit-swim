@@ -1,6 +1,7 @@
 import { resolveSiteUrl } from "@/lib/seo";
 import type { SiteMetadata } from "@/types/Metadata";
 import type { Pricing } from "@/types/Pricing";
+import type { TopicPage } from "@/types/TopicPage";
 
 const fallback = {
   email: "info@fit-swim.de",
@@ -52,15 +53,23 @@ export function localBusinessJsonLd(doc?: SiteMetadata | null) {
     .filter(Boolean);
 
   return {
-    "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "@id": businessId(siteUrl),
     name: siteName,
     description: text(doc?.description, fallback.description),
     url: siteUrl,
+    logo: `${siteUrl}/app-icon.png`,
     ...(image ? { image } : {}),
     email: text(business?.email, fallback.email),
     ...(telephone ? { telephone } : {}),
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      email: text(business?.email, fallback.email),
+      ...(telephone ? { telephone } : {}),
+      url: `${siteUrl}/contact`,
+      availableLanguage: ["de", "en"],
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: text(business?.streetAddress, fallback.streetAddress),
@@ -94,6 +103,78 @@ export function localBusinessJsonLd(doc?: SiteMetadata | null) {
   };
 }
 
+// Business and website, rendered on every page.
+export function siteJsonLd(doc?: SiteMetadata | null) {
+  const siteUrl = resolveSiteUrl(doc?.siteUrl);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      localBusinessJsonLd(doc),
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        url: siteUrl,
+        name: text(doc?.siteName, "Fit Swim"),
+        inLanguage: "de-DE",
+        publisher: { "@id": businessId(siteUrl) },
+      },
+    ],
+  };
+}
+
+export function breadcrumbJsonLd(siteUrl: string, name: string, path: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Startseite", item: siteUrl },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name,
+        item: new URL(path, siteUrl).toString(),
+      },
+    ],
+  };
+}
+
+function faqPage(url: string, faqs?: { question: string; answer: string }[] | null) {
+  const entries = (faqs ?? []).filter(
+    (faq) => faq.question?.trim() && faq.answer?.trim()
+  );
+  if (!entries.length) return null;
+  return {
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    mainEntity: entries.map((faq) => ({
+      "@type": "Question",
+      name: faq.question.trim(),
+      acceptedAnswer: { "@type": "Answer", text: faq.answer.trim() },
+    })),
+  };
+}
+
+export function topicPageJsonLd(siteUrl: string, page: TopicPage) {
+  const url = `${siteUrl}/${page.slug}`;
+  const faq = faqPage(url, page.faq?.faqs);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: page.heading,
+        serviceType: page.title,
+        description: page.shortAnswer,
+        url,
+        areaServed: { "@type": "City", name: "Berlin" },
+        provider: { "@id": businessId(siteUrl) },
+      },
+      ...(faq ? [faq] : []),
+    ],
+  };
+}
+
 export function businessId(siteUrl: string) {
   return `${siteUrl}/#business`;
 }
@@ -114,9 +195,7 @@ export function pricingJsonLd(siteUrl: string, pricing?: Pricing | null) {
       price: service.price,
     })),
   ].filter((offer) => offer.name && typeof offer.price === "number");
-  const faqs = (pricing.faqSection?.faqs ?? []).filter(
-    (faq) => faq.question?.trim() && faq.answer?.trim()
-  );
+  const faq = faqPage(`${siteUrl}/pricing`, pricing.faqSection?.faqs);
 
   const graph: Record<string, unknown>[] = [];
   if (offers.length) {
@@ -139,17 +218,7 @@ export function pricingJsonLd(siteUrl: string, pricing?: Pricing | null) {
       })),
     });
   }
-  if (faqs.length) {
-    graph.push({
-      "@type": "FAQPage",
-      "@id": `${siteUrl}/pricing#faq`,
-      mainEntity: faqs.map((faq) => ({
-        "@type": "Question",
-        name: faq.question.trim(),
-        acceptedAnswer: { "@type": "Answer", text: faq.answer.trim() },
-      })),
-    });
-  }
+  if (faq) graph.push(faq);
 
   return graph.length
     ? { "@context": "https://schema.org", "@graph": graph }

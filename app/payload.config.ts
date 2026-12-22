@@ -8,6 +8,7 @@ import Packages from "@/payload/collections/packages";
 import { PricingPage } from "@/payload/collections/pricing";
 import TestimonialsPage from "@/payload/collections/testimonial-page";
 import Testimonials from "@/payload/collections/testimonials";
+import { TopicPages } from "@/payload/collections/topic-pages";
 import { Media } from "@/payload/media";
 import { mongooseAdapter } from "@payloadcms/db-mongodb";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
@@ -40,6 +41,7 @@ export default buildConfig({
     AboutPage,
     TestimonialsPage,
     ContactPage,
+    TopicPages,
     Footer,
   ],
 

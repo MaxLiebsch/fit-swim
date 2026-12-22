@@ -1,15 +1,16 @@
 import { getFooter } from "@/payload/getFooter";
+import { TopicLink } from "@/types/TopicPage";
 import { Mail, MapPin, Phone, Waves } from "lucide-react";
 import Link from "next/link";
 
-export default async function Footer() {
+export default async function Footer({ topics }: { topics: TopicLink[] }) {
   const footer = await getFooter();
   const _ = footer.docs[0];
   const {companyInfo, quickLinks, contact} = _;
   return (
     <footer className="bg-sky-900 text-white">
       <div className="container mx-auto px-4 py-12 md:px-6">
-        <div className="grid gap-8 md:grid-cols-3">
+        <div className={`grid gap-8 ${topics.length ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
           <div>
             <Link href="/" className="mb-4 flex items-center gap-2">
               <Waves className="size-6" />
@@ -48,6 +49,18 @@ export default async function Footer() {
             </div>
           </div>
           <div>
+            {topics.length > 0 && (
+              <>
+                <h3 className="mb-4 text-lg font-bold">Angebote</h3>
+                <nav className="flex flex-col gap-2">
+                  {topics.map((topic) => (
+                    <Link key={topic.href} href={topic.href} className="text-sm text-sky-200 hover:text-white">
+                      {topic.title}
+                    </Link>
+                  ))}
+                </nav>
+              </>
+            )}
             {/* <h3 className="text-lg font-bold mb-4">Follow Me</h3>
             <div className="flex gap-4">
               <Link href="#" className="text-sky-200 hover:text-white">
