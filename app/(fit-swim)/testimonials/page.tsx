@@ -1,3 +1,4 @@
+import BreadcrumbJsonLd from "@/components/breadcrumb-json-ld";
 import TestimonialCard from "@/components/testimonial-card";
 import { Button } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/seo";
@@ -42,6 +43,7 @@ export default async function TestimonialsPage() {
   const beforeAfter = testimonials.docs[0].beforeAfterVideos;
   return (
     <div className="flex min-h-screen flex-col">
+      <BreadcrumbJsonLd name={title} path="/testimonials" />
       {/* Hero Section */}
       <section className="bg-sky-50 py-20">
         <div className="container mx-auto px-4 md:px-6">

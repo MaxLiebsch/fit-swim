@@ -1,3 +1,4 @@
+import BreadcrumbJsonLd from "@/components/breadcrumb-json-ld";
 import { Button } from "@/components/ui/button";
 import { pricingJsonLd, serializeJsonLd } from "@/lib/localBusiness";
 import { pageMetadata, resolveSiteUrl } from "@/lib/seo";
@@ -43,6 +44,7 @@ export default async function PricingPage() {
 
   return (
     <div className="flex min-h-screen flex-col">
+      <BreadcrumbJsonLd name={hero.heading} path="/pricing" />
       {jsonLd && (
         <script
           type="application/ld+json"

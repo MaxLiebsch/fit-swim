@@ -1,3 +1,4 @@
+import BreadcrumbJsonLd from "@/components/breadcrumb-json-ld";
 import ContactForm from "@/components/ContactForm";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/toaster";
@@ -33,6 +34,7 @@ export default async function ContactPage() {
   const {formHeading, submitButtonText} = contactFormSection
   return (
     <div className="flex min-h-screen flex-col">
+      <BreadcrumbJsonLd name={heroSection.heading} path="/contact" />
       {/* Hero Section */}
       <section className="bg-sky-50 py-20">
         <div className="container mx-auto px-4 md:px-6">

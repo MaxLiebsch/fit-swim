@@ -7,7 +7,7 @@ export const useMobile = () => {
 
   useEffect(() => {
     const handleResize = () => {
-      setIsMobile(window.innerWidth < 768) // Adjust breakpoint as needed
+      setIsMobile(window.innerWidth < 1024) // The desktop menu needs the lg width
     }
 
     // Set initial value
