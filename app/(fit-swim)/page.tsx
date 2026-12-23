@@ -3,6 +3,7 @@ import RichText from "@/components/RichText";
 import TestimonialCard from "@/components/testimonial-card";
 import { Button } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/seo";
+import { perUnit } from "@/lib/utils";
 import { getHome } from "@/payload/getHome";
 import { getMetadata } from "@/payload/getMetadata";
 import { SerializedEditorState, SerializedLexicalNode } from "@payloadcms/richtext-lexical/lexical";
@@ -143,9 +144,10 @@ export default async function Home() {
                 )}
                 <h3 className="mb-2 text-xl font-bold">{pricePackage.name}</h3>
                 <div className="mb-4 text-3xl font-bold">
-                  €{pricePackage.price}
+                  {pricePackage.price} €
                   <span className="text-base font-normal text-muted-foreground">
-                    {pricePackage.unit}
+                    {" "}
+                    {perUnit(pricePackage.unit)}
                   </span>
                 </div>
                 <ul className="mb-6 grow space-y-2">

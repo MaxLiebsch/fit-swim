@@ -1,3 +1,4 @@
+import { revalidateSite } from "@/payload/hooks/revalidateSite";
 import { CollectionConfig } from "payload";
 
 const Packages: CollectionConfig = {
@@ -8,6 +9,10 @@ const Packages: CollectionConfig = {
   },
   access: {
     read: () => true,
+  },
+  hooks: {
+    afterChange: [() => revalidateSite()],
+    afterDelete: [() => revalidateSite()],
   },
   fields: [
     {
