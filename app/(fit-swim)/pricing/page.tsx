@@ -2,6 +2,7 @@ import BreadcrumbJsonLd from "@/components/breadcrumb-json-ld";
 import { Button } from "@/components/ui/button";
 import { pricingJsonLd, serializeJsonLd } from "@/lib/localBusiness";
 import { pageMetadata, resolveSiteUrl } from "@/lib/seo";
+import { perUnit } from "@/lib/utils";
 import { getMetadata } from "@/payload/getMetadata";
 import { getPricing } from "@/payload/getPricing";
 import { Award, Check, ChevronRight, Users, Waves } from "lucide-react";
@@ -187,9 +188,10 @@ export default async function PricingPage() {
                 )}
                 <h3 className="mb-2 text-xl font-bold">{pack.name}</h3>
                 <div className="mb-4 text-3xl font-bold">
-                  €{pack.price}
+                  {pack.price} €
                   <span className="text-base font-normal text-muted-foreground">
-                    /{pack.unit}
+                    {" "}
+                    {perUnit(pack.unit)}
                   </span>
                 </div>
                 <ul className="mb-6 grow space-y-2">
@@ -310,9 +312,10 @@ export default async function PricingPage() {
               <div key={service.id} className="rounded-lg border bg-white p-6 shadow-sm">
                 <h3 className="mb-2 text-xl font-bold">{service.title}</h3>
                 <div className="mb-4 text-2xl font-bold">
-                €{service.price}
+                {service.price} €
                 <span className="text-base font-normal text-muted-foreground">
-                  /{service.priceLabel}
+                  {" "}
+                  {perUnit(service.priceLabel)}
                 </span>
               </div>
               <p className="mb-4 text-muted-foreground">

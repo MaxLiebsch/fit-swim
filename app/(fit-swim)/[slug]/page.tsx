@@ -2,6 +2,7 @@ import BreadcrumbJsonLd from "@/components/breadcrumb-json-ld";
 import { Button } from "@/components/ui/button";
 import { serializeJsonLd, topicPageJsonLd } from "@/lib/localBusiness";
 import { pageMetadata, resolveSiteUrl } from "@/lib/seo";
+import { perUnit } from "@/lib/utils";
 import { getMetadata } from "@/payload/getMetadata";
 import { getPricing } from "@/payload/getPricing";
 import { getTopicPage, getTopicPages } from "@/payload/getTopicPages";
@@ -157,7 +158,7 @@ export default async function TopicPage({ params }: Props) {
                         </span>
                         <span className="text-sm text-muted-foreground">
                           {" "}
-                          / {pack.unit?.replace(/^\s*\/\s*/, "")}
+                          {perUnit(pack.unit)}
                         </span>
                       </span>
                     </li>
